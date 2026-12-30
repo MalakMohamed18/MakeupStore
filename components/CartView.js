@@ -95,7 +95,7 @@ export default function CartView() {
             type="button"
             className="btn btn-solid btn-wide"
             style={{ marginTop: 14 }}
-            onClick={() => setNote('الدفع مش متوصل بأي حاجة في النسخة دي — ده تصميم، مفيش فلوس بتتحرك.')}
+            onClick={() => setNote('عمليات الدفع غير متاحة حاليا.')}
           >
             كمل للدفع
           </button>
