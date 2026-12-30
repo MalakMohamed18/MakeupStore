@@ -1,6 +1,7 @@
 'use client';
 /* شريط الدرجات: كل درجة معروضة على الست بشرات، ودرجتك محددة بدايرة */
 import { TONES } from '@/lib/tones';
+import { skinImage } from '@/lib/imagery';
 import { ar } from '@/lib/format';
 import { useTone } from './ToneProvider';
 
@@ -25,7 +26,7 @@ export default function ShadeRail({ shades }) {
                   className="tone-chip-s"
                   key={t.id}
                   data-active={tone === t.id ? '1' : '0'}
-                  style={{ '--s': t.skin, '--c': s.hex }}
+                  style={{ '--s': t.skin, '--c': s.hex, '--skinimg': 'url(' + skinImage(t.id) + ')' }}
                   title={s.name + ' على ' + t.name}
                 >
                   <i />

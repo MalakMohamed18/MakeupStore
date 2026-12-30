@@ -2,8 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useCart } from './CartProvider';
-import ProductArt from './ProductArt';
-import { shapeFor } from './ProductCard';
+import ProductShot from './ProductShot';
 import { ar, money } from '@/lib/format';
 import { BRAND } from '@/lib/brand';
 
@@ -47,7 +46,7 @@ export default function CartView() {
             {items.map((i) => (
               <div className="cline" key={i.key}>
                 <span className="cline-art" style={{ '--c': i.hex }}>
-                  <ProductArt shape={shapeFor(i.category)} color={i.hex} />
+                  <ProductShot category={i.category} slug={i.slug} alt={i.name + ' بدرجة ' + i.shadeName} />
                 </span>
                 <div className="cline-body">
                   <h3>{i.name}</h3>

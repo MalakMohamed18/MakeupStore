@@ -1,9 +1,10 @@
 'use client';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import ProductArt from './ProductArt';
-import ProductCard, { shapeFor } from './ProductCard';
+import ProductShot from './ProductShot';
+import ProductCard from './ProductCard';
 import { TONES } from '@/lib/tones';
+import { skinImage } from '@/lib/imagery';
 import { ar, money, ratingText } from '@/lib/format';
 import { useTone } from './ToneProvider';
 import { useCart } from './CartProvider';
@@ -19,7 +20,6 @@ export default function ProductView({ product, related, initialShade }) {
   const [qty, setQty] = useState(1);
 
   const shade = useMemo(() => product.shades.find((s) => s.id === shadeId) || product.shades[0], [product, shadeId]);
-  const shape = shapeFor(product.category);
 
   return (
     <>
@@ -36,8 +36,14 @@ export default function ProductView({ product, related, initialShade }) {
 
         <div className="pdp-grid">
           <div className="pdp-art" style={{ '--c': shade.hex }}>
-            <ProductArt shape={shape} color={shade.hex} />
+            <ProductShot
+              category={product.category}
+              slug={product.slug}
+              alt={product.name + ' بدرجة ' + shade.name}
+              priority
+            />
             <span className="pdp-art-tag">
+              <i style={{ background: shade.hex }} />
               {shade.name} · {product.variantLabel} {ar(product.shades.length)}
             </span>
           </div>
@@ -85,7 +91,10 @@ export default function ProductView({ product, related, initialShade }) {
               <div className="six-row">
                 {TONES.map((t) => (
                   <div className="face" key={t.id} data-active={tone === t.id ? '1' : '0'}>
-                    <span className="face-c" style={{ '--s': t.skin, '--c': shade.hex }} />
+                    <span
+                      className="face-c"
+                      style={{ '--s': t.skin, '--c': shade.hex, '--skinimg': 'url(' + skinImage(t.id) + ')' }}
+                    />
                     <span>{t.name}</span>
                   </div>
                 ))}

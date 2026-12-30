@@ -1,18 +1,6 @@
 import Link from 'next/link';
-import ProductArt from './ProductArt';
+import ProductShot from './ProductShot';
 import { ar, money, ratingText } from '@/lib/format';
-
-const SHAPES = {
-  foundation: 'bottle', primer: 'bottle', 'setting-spray': 'bottle', 'makeup-remover': 'bottle',
-  concealer: 'tube', mascara: 'tube', lipstick: 'tube', gloss: 'tube',
-  blush: 'compact', powder: 'compact', bronzer: 'compact', contour: 'compact', highlighter: 'compact', eyeshadow: 'compact',
-  eyeliner: 'pen', brows: 'pen', lipliner: 'pen',
-  brushes: 'brush',
-};
-
-export function shapeFor(category) {
-  return SHAPES[category] || 'compact';
-}
 
 export default function ProductCard({ product, artColor }) {
   const color = artColor || (product.swatches && product.swatches[0]) || '#9E3B2E';
@@ -21,7 +9,11 @@ export default function ProductCard({ product, artColor }) {
       {product.badge === 'bestseller' ? <span className="card-badge">الأكثر مبيعاً</span> : null}
       {product.badge === 'new' ? <span className="card-badge new">جديد</span> : null}
       <div className="card-art" style={{ '--c': color }}>
-        <ProductArt shape={shapeFor(product.category)} color={color} />
+        <ProductShot
+          category={product.category}
+          slug={product.slug}
+          alt={product.name + ' — ' + product.categoryName}
+        />
       </div>
       <div className="card-body">
         <span className="card-kind">{product.categoryName}</span>

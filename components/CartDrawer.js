@@ -1,8 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useCart } from './CartProvider';
-import ProductArt from './ProductArt';
-import { shapeFor } from './ProductCard';
+import ProductShot from './ProductShot';
 import { money, ar } from '@/lib/format';
 
 export default function CartDrawer() {
@@ -28,7 +27,7 @@ export default function CartDrawer() {
             items.map((i) => (
               <div className="dline" key={i.key}>
                 <span className="dline-art" style={{ '--c': i.hex }}>
-                  <ProductArt shape={shapeFor(i.category)} color={i.hex} />
+                  <ProductShot category={i.category} slug={i.slug} alt={i.name + ' بدرجة ' + i.shadeName} />
                 </span>
                 <div>
                   <h3>{i.name}</h3>

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { TONES } from '@/lib/tones';
+import { skinImage } from '@/lib/imagery';
 import { BRAND } from '@/lib/brand';
 import { useTone } from './ToneProvider';
 
@@ -55,7 +56,10 @@ export default function TonePicker() {
                   onBlur={() => endPreview()}
                   onClick={(e) => pick(t.id, e)}
                 >
-                  <span className="sw-face" style={{ '--c': t.skin }} />
+                  <span
+                    className="sw-face"
+                    style={{ '--c': t.skin, '--skinimg': 'url(' + skinImage(t.id) + ')' }}
+                  />
                   <span className="sw-name">{t.name}</span>
                 </button>
               ))}
